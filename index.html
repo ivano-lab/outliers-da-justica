@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="icon" type="image/png" href="img/logo-outliers-da-justica.png">
+<title>Outliers da Justiça — Temporada 1</title>
+
+<style>
+/* ================================
+   BASE & TOKENS
+================================ */
+:root{
+  --bg:#121214;
+  --card:#17181a;
+  --muted:#9aa0a6;
+  --accent:#c49b3c;
+  --white:#f4f4f4;
+  --glass: rgba(255,255,255,0.03);
+  --maxw:1100px;
+  --radius:12px;
+  font-family: Inter, ui-sans-serif, system-ui, Arial;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0e0e11;
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+.logo {
+  height: 100px;
+  display: block;
+  margin: 0 auto;
+}
+
+
+/* Containers */
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Utility */
+.section {
+  margin: 40px 0;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+.title-season {
+  display: block;
+  text-align: center;
+  font-size: 20px;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 70ch;
+  text-align: justify;
+}
+
+.small-muted {
+  color: var(--muted);
+  font-size: 14px;
+  text-align: justify;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary{
+  background: var(--accent);
+  color: #070b10;
+  box-shadow:0 6px 18px rgba(196,155,60,0.18);
+}
+
+.btn-ghost{
+  background: transparent;
+  border:1px solid rgba(255,255,255,0.15);
+  color: var(--white);
+}
+
+/* ================================
+   HERO (mobile-first)
+================================ */
+.hero {
+  margin-top: 20px;
+}
+
+.hero-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #000;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.hero-media {
+  height: 340px;
+  background: url("/assets/hero-silhouettes.jpg") center/cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.75));
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* CTA Row */
+.cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ================================
+   GRID & CARDS
+================================ */
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.35);
+}
+
+/* ================================
+   PERSONAGENS
+================================ */
+.hero-list {
+  display: grid;
+  gap: 16px;
+}
+
+.hero-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.07));
+  border-radius: 10px;
+  align-items: center;
+}
+
+.avatar {
+  width: 70px;
+  height: 70px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 10px;
+}
+
+/* ================================
+   EPISODES
+================================ */
+.episodes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.episode {
+  background: var(--glass);
+  border:1px solid rgba(255,255,255,0.06);
+  padding:14px;
+  border-radius:10px;
+}
+
+/* ================================
+   MERCH
+================================ */
+.merch {
+  display: grid;
+  gap: 16px;
+}
+
+.merch .item {
+  height: 180px;
+  background-size: cover;
+  background-position:center;
+  border-radius:10px;
+}
+
+/* ================================
+   SUPPORT SECTION
+================================ */
+.support {
+  display: grid;
+  gap: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input[type=email], textarea {
+  background: transparent;
+  border:1px solid rgba(255,255,255,0.12);
+  padding:12px;
+  border-radius:8px;
+  color:var(--white);
+}
+
+/* ================================
+   FOOTER
+================================ */
+footer{
+  margin-top: 48px;
+  padding: 24px 0;
+  border-top:1px solid rgba(255,255,255,0.1);
+  color:var(--muted);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+
+/* ================================
+   MEDIA QUERIES (desktop)
+================================ */
+
+@media (min-width: 700px){
+
+  .cta-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hero-media {
+    height: 420px;
+  }
+
+  .hero-content {
+    padding: 40px;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .merch {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .support {
+    grid-template-columns: 1fr 320px;
+  }
+
+  footer {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+
+      <!--<div class="hero-media"></div>
+      <div class="hero-overlay"></div>-->
+      <img src="img/logo-outliers-da-justica.png" alt="logo-outliers-da-justica" class="logo">
+
+      <div>
+        <h1 class="title-season">PRIMEIRA TEMPORADA</h1>
+        <p class="lead">
+          Super Heróis muito acima da média. Muito abaixo do orçamento.
+          Minissérie em 4 episódios com drama, sátira e tragédia épica.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#episodios">Ver Episódios</a>
+          <a class="btn btn-ghost" href="#apoie">Apoiar Projeto</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- PROJETO -->
+  <section class="section">
+    <h2>O Projeto</h2>
+    <p class="lead">
+     Outliers da Justiça é o projeto de uma minissérie independente de tom épico e melancólico, 
+     com estética estilizada e crua que ecoa Watchmen, The Boys, Sin City, The Spirit, 
+     Super e Turbo Kid — mas que estabelece sua própria identidade desde o primeiro quadro.
+    </p>
+
+    <div class="grid grid-3" style="margin-top:20px">
+      <div class="card">
+        <h3>Formato</h3>
+        <p class="small-muted">4 episódios + livro + HQ deluxe</p>
+      </div>
+      <div class="card">
+        <h3>Tom</h3>
+        <p class="small-muted">Sátira trágica + realismo existencial</p>
+      </div>
+      <div class="card">
+        <h3>Objetivo</h3>
+        <p class="small-muted">Produção independente + financiamento coletivo</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAGENS -->
+  <section class="section">
+    <h2 style="text-align: center;">Os Heróis</h2>
+    <div class="hero-list">
+
+      <div class="hero-card">
+        <div class="avatar" style="background-image:url('img/vingadordanoite.png')"></div>
+        <div><h4>Vingador da Noite</h4>
+          <p class="small-muted">Um vigilante sem poderes, sem glamour e sem paciência — apenas culhões, 
+           ódio contra malfeitores e a certeza de que alguém precisa fazer o trabalho sujo.</p>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="avatar" style="background-image:url('img/amazona-empoderada.png')"></div>
+        <div><h4>Amazona Empoderada</h4>
+          <p class="small-muted">Nenhum poder, nenhum privilégio — apenas disciplina, 
+            técnica, traumas e um desprezo absoluto por autoindulgência e preguiça.</p>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="avatar" style="background-image:url('img/poltergeist.png')"></div>
+        <div><h4>Poltergeist</h4>
+          <p class="small-muted">Um cara tão inteligente que entende o absurdo 
+            cósmico — e tão teimoso que continua tentando vencer a entropia na marra.</p>
+        </div>
+      </div>
+
+       <div class="hero-card">
+        <div class="avatar" style="background-image:url('img/brodequin.png')"></div>
+        <div><h4>Brodequin</h4>
+          <p class="small-muted">Uma entidade que arrasta pecados antigos 
+            — meio guardião, meio carrasco, todo mistério. Serve à justiça, 
+            mas presta contas apenas ao castigo.</p>
+        </div>
+      </div>
+
+       <div class="hero-card">
+        <div class="avatar" style="background-image:url('img/xenoplex.png')"></div>
+        <div><h4>Xenoplex</h4>
+          <p class="small-muted">Um alienígena etéreo, intangível e insondável, 
+            guiado por lógica extraterrestre e empatia incompreensível. 
+            Um fantasma cinza se movendo no limite da razão humana.</p>
+        </div>
+      </div>
+
+       <div class="hero-card">
+        <div class="avatar" style="background-image:url('img/rei-tritao.jpeg')"></div>
+        <div><h4>Rei Tritão</h4>
+          <p class="small-muted">Senhor do reino abissal e portador de glórias ancestrais. 
+            Sua coroa pesa mais do que a pressão do oceano profundo.</p>
+        </div>
+      </div>
+
+       <div class="hero-card">
+        <div class="avatar" style="background-image:url('img/capitao-supremo.png')"></div>
+        <div><h4>Capitão Supremo</h4>
+          <p class="small-muted">O maior herói da Terra — e também o mais emocionalmente carente. 
+            Um titã de bons sentimentos e autoestima instável, buscando aceitação em meio aos humanos.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+  <h2>Proto Teaser</h2>
+  <video controls width="100%" style="max-width: 800px; border-radius: 12px;">
+    <source src="img/Outliers da Justiça - Primeira Tempora em produção.mp4" type="video/mp4">
+    Seu navegador não suporta vídeo HTML5.
+    </video>
+  </section>
+
+
+  <!-- EPISÓDIOS -->
+  <section id="episodios" class="section">
+    <h2>Episódios</h2>
+    <div class="episodes">
+      <div class="episode"><strong>EP1 – Impacto Final (Parte 1)</strong></div>
+      <div class="episode"><strong>EP2 – Impacto Final (Parte 2)</strong></div>
+      <div class="episode"><strong>EP3 – Tem, mas Acabou!</strong></div>
+      <div class="episode"><strong>EP4 – Muito Acima da Média</strong></div>
+    </div>
+  </section>
+
+  <!-- MERCH -->
+  <section class="section">
+    <h2>Merch Oficial</h2>
+    <div class="merch">
+      <div class="item" style="background-image:url('img/poltereist-action-figure.png')"></div>
+      <div class="item" style="background-image:url('img/camiseta.jpg')"></div>
+      <div class="item" style="background-image:url('img/outliers-da-justica-hq.png')"></div>
+    </div>
+  </section>
+
+  <!-- APOIO -->
+  <section id="apoie" class="section">
+    <h2>Apoie o Projeto</h2>
+
+    <div class="support">
+      <div>
+        <p class="small-muted">
+          Ajudando com qualquer valor, você fortalece a produção da primeira temporada.
+        </p>
+      </div>
+
+      <form action="mailto:contato@outliersdajustica.org" method="post">
+        <input type="email" placeholder="Seu e-mail" required />
+        <textarea rows="4" placeholder="Mensagem" required></textarea>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2025 Outliers da Justiça — Todos os direitos reservados.</div>
+    <div></div>
+  </footer>
+
+</div>
+</body>
+</html>
